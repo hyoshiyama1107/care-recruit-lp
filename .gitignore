@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Node (将来使うかもしれない場合の予防)
+node_modules/
+
+# Build artifacts (将来使うかもしれない場合の予防)
+dist/
+build/

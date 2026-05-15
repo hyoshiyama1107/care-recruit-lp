@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="介護・福祉施設の採用ページ制作・ホームページ改善をサポートします。求人媒体だけでは伝わりにくい施設の雰囲気や働く人の想いを、求職者やご家族に届く形に整えます。">
+<title>介護・福祉施設の採用力と信頼感を、Webで整える｜採用Web改善サービス</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =========================================
+     画像差し替えの基本方針（初心者向けメモ）
+     - 画像は images フォルダに入れて使う想定です。
+     - 現在は画像が未設定のため、淡い色のプレースホルダーで表示しています。
+     - 差し替える場合は、各プレースホルダーの近くにあるコメントの imgタグを参考にしてください。
+========================================= -->
+
+
+<!-- =========================================
+     ヘッダー
+========================================= -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="site-logo">
+      <span class="logo-mark">care</span>
+      <span class="logo-text">介護・福祉施設の<br class="sp-only">採用Web改善</span>
+    </a>
+    <a href="#contact" class="header-cta">無料で相談してみる</a>
+  </div>
+</header>
+
+
+<!-- =========================================
+     1. ファーストビュー（背景動画つき）
+
+     ▼ 背景動画を入れる手順（初心者向けメモ）
+     1. プロジェクト直下に videos フォルダを作る
+        例) /care-welfare-lp/videos/
+     2. 動画ファイルを videos フォルダに入れる
+        おすすめ：MP4 と WebM の両方を入れると、より多くのブラウザで再生されます。
+        例)
+          videos/fv-care.mp4
+          videos/fv-care.webm
+     3. ポスター画像（動画読み込み前に表示する静止画）を用意する場合は
+        images フォルダに images/fv-poster.jpg として入れてください。
+        無くても動作します。
+     4. 下の <video> タグ内にある「▼ ここから差し替え」のコメントを外して、
+        <source> タグを有効化してください。
+
+     ▼ 動画の作り方の目安
+     - 介護施設の雰囲気がやわらかく伝わる映像（手元・笑顔・自然光など）
+     - 長さ 10〜15秒程度のループ素材
+     - 音声は使いません（自動再生のため muted 必須）
+     - サイズ目安：1920×1080、1〜3MB程度（重すぎないように圧縮）
+========================================= -->
+<section class="hero" id="top">
+
+  <!-- ▼ ファーストビューの背景動画エリア -->
+  <div class="hero-bg" aria-hidden="true">
+
+    <!-- 動画が無い時に表示されるフォールバック背景（淡いグラデーション＋プレースホルダー文言） -->
+    <div class="hero-bg-fallback">
+      <span class="hero-bg-fallback-text">ここにファーストビューの背景動画が入ります</span>
+    </div>
+
+    <!--
+      ▼ 動画ファイルが用意できたら、下の <source> 行のコメント（「<!--」と「-->」）を外してください。
+      poster は静止画フォールバック用です。images/fv-poster.jpg が無ければ poster="" のままで構いません。
+    -->
+    <video
+      class="hero-bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster=""
+    >
+      <!-- ▼ ここから差し替え（動画ファイルを置いたらコメントを外す）
+      <source src="videos/fv-care.webm" type="video/webm">
+      <source src="videos/fv-care.mp4" type="video/mp4">
+      -->
+    </video>
+
+    <!-- 動画の上にかぶせる白い半透明オーバーレイ（テキストの読みやすさのため） -->
+    <div class="hero-bg-overlay"></div>
+  </div>
+  <!-- ▲ 背景動画エリアここまで -->
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <p class="hero-tag">介護・福祉施設に向けた、採用Web改善サービス</p>
+      <h1 class="hero-title">
+        <span class="nowrap">介護・福祉施設</span>の<br>
+        <span class="hero-title-line">伝わっていない良さを、</span><br>
+        採用と見学につながる<br>
+        <span class="hero-title-accent">ホームページへ。</span>
+      </h1>
+      <p class="hero-sub">
+        求人票だけでは伝わりにくい職員さんの雰囲気や施設の想いを、<br class="pc-only">
+        求職者にもご家族にも届く形に整えます。
+      </p>
+      <p class="hero-desc">
+        <span class="nowrap">採用ページ</span>制作・<span class="nowrap">ホームページ</span>改善・見学導線の整理まで、<br class="pc-only">
+        <span class="nowrap">介護・福祉施設</span>に必要な伝え方を一緒に考えます。
+      </p>
+
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">無料で相談してみる</a>
+        <a href="#diagnosis" class="btn btn-secondary">今のホームページを見てもらう</a>
+      </div>
+
+      <ul class="hero-notes">
+        <li>無理な営業は行いません</li>
+        <li>相談だけでも大丈夫です</li>
+        <li>現在の<span class="nowrap">ホームページ</span>を拝見し、改善できる点をわかりやすくお伝えします</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     2. 対象施設セクション
+     ※ カードではなく、タグ・ラベル風に表示
+========================================= -->
+<section class="section section-target">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">対象施設</p>
+      <h2 class="section-title">このような介護・福祉施設に対応しています</h2>
+    </div>
+
+    <ul class="target-list">
+      <li>特別養護老人ホーム</li>
+      <li>介護老人保健施設</li>
+      <li>有料老人ホーム</li>
+      <li>グループホーム</li>
+      <li>デイサービス</li>
+      <li>訪問介護</li>
+      <li>訪問看護</li>
+      <li>障がい福祉施設</li>
+      <li>小規模多機能型居宅介護</li>
+      <li>地域密着型の介護事業所</li>
+    </ul>
+
+    <p class="target-note">
+      施設の規模や職員数に関わらず、採用や見学、問い合わせにつながる情報の見せ方を一緒に整理します。
+    </p>
+  </div>
+</section>
+
+
+<!-- =========================================
+     3. お悩みセクション（カード許容セクション）
+========================================= -->
+<section class="section section-trouble">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">よくあるお悩み</p>
+      <h2 class="section-title">こんなお悩みはありませんか？</h2>
+    </div>
+
+    <ul class="trouble-grid">
+      <li class="trouble-item">求人媒体に出しても、応募がなかなか集まらない</li>
+      <li class="trouble-item">応募前に<span class="nowrap">ホームページ</span>を見られている気がするが、内容に自信がない</li>
+      <li class="trouble-item">施設の雰囲気が<span class="nowrap">ホームページ</span>から伝わっていない気がする</li>
+      <li class="trouble-item">スマホで見たときに、見づらく感じることがある</li>
+      <li class="trouble-item">職員の表情や働く様子が、外からは見えにくい</li>
+      <li class="trouble-item">ご家族が安心できる情報が、少し足りないかもしれない</li>
+      <li class="trouble-item">見学や問い合わせの導線が、なんとなく弱い気がする</li>
+      <li class="trouble-item"><span class="nowrap">採用ページ</span>を作りたいが、何を載せればいいか迷ってしまう</li>
+      <li class="trouble-item">制作会社に相談したいが、専門用語が多そうで不安</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- =========================================
+     4. ホームページが必要な理由
+     ※ 左：文章 / 右：画像プレースホルダー の左右分割
+========================================= -->
+<section class="section section-reason">
+  <div class="container">
+    <div class="split-wrap">
+      <div class="split-text">
+        <p class="section-label">ホームページが必要な理由</p>
+        <h2 class="section-title section-title-left">
+          求職者もご家族も、<br>
+          問い合わせ前に<span class="nowrap">ホームページ</span>を見ています。
+        </h2>
+        <div class="reason-body">
+          <p>
+            求人媒体で施設を知った求職者は、応募前に<span class="nowrap">ホームページ</span>を確認することがあります。
+            その時に、働く人の雰囲気、施設の考え方、教育体制、1日の流れ、職場の空気感が見えにくいと、応募に踏み切れないことがあります。
+          </p>
+          <p>
+            また、ご家族も施設を調べる際に<span class="nowrap">ホームページ</span>を確認します。
+            情報が古い、写真が少ない、スマホで見づらい、といった状態だと、本来の施設の良さが伝わらない可能性があります。
+          </p>
+          <p class="reason-emphasis">
+            求人票だけでは伝えきれない部分を、<span class="nowrap">ホームページ</span>や<span class="nowrap">採用LP</span>で補うことができます。
+          </p>
+        </div>
+      </div>
+
+      <!--
+        ▼ 画像差し替え方法
+        画像を変更する場合は、images フォルダに新しい画像を入れて
+        下の src="images/reason-care.png" を変更してください。
+      -->
+      <div class="split-image">
+        <img
+          src="images/reason-care.png"
+          alt="ホームページを見ながら、求職者やご家族が施設の情報を確認しているイメージ"
+          class="section-image reason-image"
+          loading="lazy"
+        >
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     5. 読み物風メッセージセクション
+     ※ 余白広め、装飾控えめ、本文中心
+========================================= -->
+<section class="section section-message">
+  <div class="container container-narrow">
+    <div class="message-inner">
+      <h2 class="message-title">
+        施設の良さは、条件だけでは伝わりません。
+      </h2>
+      <div class="message-body">
+        <p>
+          求人票に載せられるのは、給与や勤務時間、休日などの条件が中心です。
+          でも、求職者が本当に知りたいのは、そこで働く人の雰囲気や、職場の空気感だったりします。
+        </p>
+        <p>
+          ご家族にとっても、同じだと思います。<br>
+          どんな人が関わってくれるのか。<br>
+          どんな想いで支援しているのか。<br>
+          そういった情報が見えるだけで、安心感は変わります。
+        </p>
+        <p>
+          だからこそ、<span class="nowrap">ホームページ</span>や<span class="nowrap">採用ページ</span>では、条件だけでなく「人」と「空気感」が伝わる見せ方を大切にしています。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     6. Before / After セクション
+     ※ PC左右分割、SP縦並び
+========================================= -->
+<section class="section section-ba">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">Before / After</p>
+      <h2 class="section-title">
+        伝わりにくい状態から、<br class="sp-only">
+        選ばれやすい状態へ。
+      </h2>
+    </div>
+
+    <div class="ba-grid">
+      <div class="ba-card ba-before">
+        <p class="ba-label">Before</p>
+        <h3 class="ba-title">伝わりにくい状態</h3>
+        <ul>
+          <li>求人票の条件だけで比較されてしまう</li>
+          <li>施設の雰囲気が伝わらない</li>
+          <li>職員の顔や声が見えない</li>
+          <li>応募や見学までの流れがわかりにくい</li>
+          <li>スマホで見づらく離脱されやすい</li>
+        </ul>
+      </div>
+
+      <div class="ba-arrow" aria-hidden="true">
+        <span></span>
+      </div>
+
+      <div class="ba-card ba-after">
+        <p class="ba-label">After</p>
+        <h3 class="ba-title">選ばれやすい状態</h3>
+        <ul>
+          <li>施設の考え方や雰囲気が伝わる</li>
+          <li>働く人の表情や想いが見える</li>
+          <li>応募前の不安を減らせる</li>
+          <li>見学や問い合わせまでの流れがわかりやすい</li>
+          <li>ご家族にも安心感を届けられる</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     7. サービス内容（カード許容セクション）
+========================================= -->
+<section class="section section-service">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">サービス内容</p>
+      <h2 class="section-title">
+        採用・見学・信頼につながる<br class="sp-only">
+        <span class="nowrap">Web改善</span>を行います
+      </h2>
+      <p class="section-lead">
+        施設の状況に合わせて、必要なところから一緒に整えていきます。
+      </p>
+    </div>
+
+    <div class="service-grid">
+      <div class="service-card">
+        <h3>採用ページ制作</h3>
+        <p>求職者に向けて、仕事内容、働く環境、職員の声、1日の流れなどを整理します。</p>
+      </div>
+      <div class="service-card">
+        <h3>ホームページ改善</h3>
+        <p>古くなった情報、見づらい導線、スマホでの読みづらさなどを見直します。</p>
+      </div>
+      <div class="service-card">
+        <h3>ファーストビュー改善</h3>
+        <p>最初に見た瞬間に、施設の特徴や安心感が伝わるように整えます。</p>
+      </div>
+      <div class="service-card">
+        <h3>職員紹介・<br class="sp-only">インタビュー構成</h3>
+        <p>働く人の表情や想いが伝わる見せ方を、無理のない形で提案します。</p>
+      </div>
+      <div class="service-card">
+        <h3>施設紹介・<br class="sp-only">写真の見せ方</h3>
+        <p>施設の雰囲気、生活風景、安心感が伝わる写真配置を一緒に考えます。</p>
+      </div>
+      <div class="service-card">
+        <h3>見学・問い合わせ導線の整理</h3>
+        <p>どこから相談すればいいか、何をすればいいかが分かる導線に整えます。</p>
+      </div>
+      <div class="service-card">
+        <h3>ご家族向け情報の整理</h3>
+        <p>利用を検討するご家族が安心できる情報を整理します。</p>
+      </div>
+      <div class="service-card">
+        <h3>更新しやすい構成の提案</h3>
+        <p>お知らせ、採用情報、写真差し替えなど、運用しやすい形を考えます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     8. 採用ページに入れるべき要素
+     ※ カードではなく、本文＋リスト＋小さな補足／必要に応じて左右分割
+========================================= -->
+<section class="section section-elements">
+  <div class="container">
+    <div class="section-head section-head-left">
+      <p class="section-label">採用ページに必要な要素</p>
+      <h2 class="section-title section-title-left">
+        <span class="nowrap">採用ページ</span>には、条件だけでなく<br>
+        “働くイメージ”が必要です。
+      </h2>
+    </div>
+
+    <div class="elements-wrap">
+      <div class="elements-intro">
+        <p>
+          給与や勤務時間だけでは、職場の空気感までは伝わりません。
+          求職者が「ここで働く自分」をイメージできる情報を整えることで、応募前の不安を減らします。
+        </p>
+        <p class="elements-note">
+          すべてを盛り込む必要はありません。施設の状況に合わせて、必要なものから整理していきます。
+        </p>
+      </div>
+
+      <ul class="elements-list">
+        <li>施設の理念や大切にしている考え方</li>
+        <li>仕事内容</li>
+        <li>1日の流れ</li>
+        <li>職員インタビュー</li>
+        <li>スタッフの写真</li>
+        <li>教育体制</li>
+        <li>よくある質問</li>
+        <li>応募から見学までの流れ</li>
+        <li>施設長からのメッセージ</li>
+        <li>未経験者へのサポート</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     9. 制作前に行うこと
+     ※ 左：ヒアリング項目 / 右：説明文または画像プレースホルダー
+========================================= -->
+<section class="section section-prepare">
+  <div class="container">
+    <div class="split-wrap split-wrap-reverse-sp">
+      <div class="split-text split-text-list">
+        <p class="section-label">制作前のヒアリング</p>
+        <h2 class="section-title section-title-left">
+          いきなり作らず、<br>
+          まずは施設の強みを整理します。
+        </h2>
+        <ul class="prepare-list">
+          <li>現在の採用課題</li>
+          <li>求める人物像</li>
+          <li>施設の特徴や強み</li>
+          <li>職員の雰囲気</li>
+          <li>求職者からよく聞かれる質問</li>
+          <li>ご家族から見た安心材料</li>
+          <li>現在のホームページの課題</li>
+          <li>見学や問い合わせまでの流れ</li>
+        </ul>
+      </div>
+
+      <div class="split-image split-image-text">
+        <div class="prepare-note-box">
+          <p>
+            見た目を整えるだけではなく、誰に何を伝えるべきかを整理したうえで制作します。
+            施設の良さを無理に盛るのではなく、現場の言葉でそのまま伝わる形に整えていきます。
+          </p>
+          <p>
+            ヒアリングは、お電話、オンライン、ご訪問など、施設の事情に合わせた方法で進められます。
+            現場が忙しいタイミングを避け、なるべく負担にならないよう配慮します。
+          </p>
+          <!--
+            ▼ 写真を入れる場合はこのdivをimgタグに差し替え
+            <img src="images/consultation.jpg" alt="ヒアリング中の相談風景" class="section-image">
+          -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     10. 比較表セクション
+========================================= -->
+<section class="section section-compare">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">役割の違い</p>
+      <h2 class="section-title">
+        求人媒体だけでは伝えきれない部分を、<br class="sp-only">
+        Webで補います。
+      </h2>
+      <p class="section-lead">
+        求人媒体・採用LP・ホームページには、それぞれ役割があります。<br>
+        どれか一つではなく、組み合わせて伝えていくことが大切です。
+      </p>
+    </div>
+
+    <!-- PC・タブレット向け：通常の表 -->
+    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="compare-head-item">伝えたいこと</th>
+            <th>求人媒体のみ</th>
+            <th>一般的な<br>ホームページ制作</th>
+            <th class="compare-head-highlight">介護・福祉施設向け<br>Web改善</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>施設の雰囲気が伝わるか</th>
+            <td>△</td>
+            <td>○</td>
+            <td class="compare-cell-highlight">◎</td>
+          </tr>
+          <tr>
+            <th>職員の声を届けられるか</th>
+            <td>△</td>
+            <td>○</td>
+            <td class="compare-cell-highlight">◎</td>
+          </tr>
+          <tr>
+            <th>ご家族への安心感を<br>伝えられるか</th>
+            <td>△</td>
+            <td>○</td>
+            <td class="compare-cell-highlight">◎</td>
+          </tr>
+          <tr>
+            <th>応募前の不安を減らせるか</th>
+            <td>△</td>
+            <td>○</td>
+            <td class="compare-cell-highlight">◎</td>
+          </tr>
+          <tr>
+            <th>自施設の強みを整理できるか</th>
+            <td>△</td>
+            <td>△</td>
+            <td class="compare-cell-highlight">◎</td>
+          </tr>
+          <tr>
+            <th>長期的に使えるか</th>
+            <td>△</td>
+            <td>○</td>
+            <td class="compare-cell-highlight">○</td>
+          </tr>
+          <tr>
+            <th>更新や改善がしやすいか</th>
+            <td>△</td>
+            <td>△</td>
+            <td class="compare-cell-highlight">○</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="compare-roles">
+      <li><strong>求人媒体</strong><span>求人情報を見つけてもらう</span></li>
+      <li><strong>採用LP</strong><span>施設の雰囲気や働く人の声を伝える</span></li>
+      <li><strong>ホームページ</strong><span>求職者やご家族に安心感を届ける</span></li>
+      <li><strong>問い合わせ導線</strong><span>見学・応募・相談につなげる</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- =========================================
+     11. 機能一覧セクション
+========================================= -->
+<section class="section section-features">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">対応できる機能</p>
+      <h2 class="section-title">
+        必要な機能を、<br class="sp-only">
+        施設の状況に合わせて整えます。
+      </h2>
+    </div>
+
+    <ul class="feature-list">
+      <li>採用情報掲載</li>
+      <li>応募フォーム</li>
+      <li>見学予約導線</li>
+      <li>職員紹介</li>
+      <li>スタッフインタビュー</li>
+      <li>1日の流れ</li>
+      <li>よくある質問</li>
+      <li>施設紹介</li>
+      <li>ご家族向け案内</li>
+      <li>お知らせ更新</li>
+      <li>写真差し替え</li>
+      <li>スマホ対応</li>
+      <li>問い合わせフォーム</li>
+      <li>アクセス情報</li>
+      <li>更新サポート</li>
+    </ul>
+
+    <p class="feature-note">
+      すべてを一度に作る必要はありません。<br>
+      現在の課題や予算に合わせて、優先順位をつけながら整えていきます。
+    </p>
+  </div>
+</section>
+
+
+<!-- =========================================
+     12. 制作者について
+     ※ 左：画像プレースホルダー / 右：文章
+========================================= -->
+<section class="section section-about">
+  <div class="container">
+    <div class="split-wrap">
+      <!--
+        ▼ 画像差し替え方法
+        画像を変更する場合は、images フォルダに新しい画像を入れて
+        下の src="images/profile-care.png" を変更してください。
+      -->
+      <div class="split-image">
+        <img
+          src="images/profile-care.png"
+          alt="医療福祉の現場経験を活かして相談に乗る制作者のイメージ"
+          class="section-image profile-image"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="split-text">
+        <p class="section-label">制作者について</p>
+        <h2 class="section-title section-title-left">
+          現場の忙しさを知っているから、<br>
+          進め方にも配慮します。
+        </h2>
+        <div class="about-text">
+          <p>
+            制作者自身に医療従事の経験があります。
+            だからこそ、日々の業務の中で新しい制作物を進める大変さや、確認を丁寧に行う大切さを、少しでも理解しながらお話を伺えると考えています。
+          </p>
+          <p>
+            <span class="nowrap">ホームページ</span>制作では、見た目を整えるだけでなく、求職者やご家族が安心できる伝え方を一緒に考えます。
+            施設の良さを無理に大きく見せるのではなく、普段から大切にしていることが自然に伝わるように、文章・写真・導線を整えていきます。
+          </p>
+          <ul class="about-points">
+            <li>医療従事経験のあるWeb制作者</li>
+            <li>現場の忙しさに配慮した進行</li>
+            <li>清潔感・信頼感・誤解のない伝え方を意識</li>
+            <li>ご家族や求職者が安心できる見せ方</li>
+            <li>専門用語を使いすぎず、わかりやすく整理</li>
+            <li>個人制作者だからこその、相談しやすさ</li>
+          </ul>
+          <p class="about-note">
+            ※施設ごとに状況が異なるため、「医療従事者だから何でもわかります」という形ではなく、丁寧にお話を伺いながら一緒に整理していくスタイルです。
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     13. 選ばれる理由
+     ※ カードではなく、短い見出し＋本文のリスト風
+========================================= -->
+<section class="section section-reasons">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">選ばれる理由</p>
+      <h2 class="section-title">
+        <span class="nowrap">介護・福祉施設</span>に必要な<br class="sp-only">
+        “安心感”を大切にします。
+      </h2>
+    </div>
+
+    <ul class="reasons-list">
+      <li>
+        <p class="reasons-num">01</p>
+        <div class="reasons-body">
+          <h3>現場に配慮した進行</h3>
+          <p>医療従事経験を活かして、施設の忙しさを踏まえた進め方を心がけています。</p>
+        </div>
+      </li>
+      <li>
+        <p class="reasons-num">02</p>
+        <div class="reasons-body">
+          <h3>介護福祉領域への理解</h3>
+          <p>採用や信頼づくりの視点から、施設に合った提案を行います。</p>
+        </div>
+      </li>
+      <li>
+        <p class="reasons-num">03</p>
+        <div class="reasons-body">
+          <h3>わかりやすい説明</h3>
+          <p>専門用語を並べず、担当者の方が判断しやすい言葉でお伝えします。</p>
+        </div>
+      </li>
+      <li>
+        <p class="reasons-num">04</p>
+        <div class="reasons-body">
+          <h3>自然な見せ方</h3>
+          <p>施設の良さを無理に盛らず、雰囲気が自然に伝わるように整えます。</p>
+        </div>
+      </li>
+      <li>
+        <p class="reasons-num">05</p>
+        <div class="reasons-body">
+          <h3>家族・求職者の両目線</h3>
+          <p>働きたい方と利用を考えるご家族、両方の目線で設計します。</p>
+        </div>
+      </li>
+      <li>
+        <p class="reasons-num">06</p>
+        <div class="reasons-body">
+          <h3>丁寧なヒアリング</h3>
+          <p>制作前に課題や強みを丁寧に整理してから進めていきます。</p>
+        </div>
+      </li>
+      <li>
+        <p class="reasons-num">07</p>
+        <div class="reasons-body">
+          <h3>採用導線まで設計</h3>
+          <p>採用ページや見学導線まで含めた情報設計を行います。</p>
+        </div>
+      </li>
+      <li>
+        <p class="reasons-num">08</p>
+        <div class="reasons-body">
+          <h3>公開後も相談可能</h3>
+          <p>作って終わりではなく、更新や改善のご相談にも対応しています。</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- =========================================
+     14. 無料Web診断セクション
+     ※ 左：診断で見るポイント / 右：相談しやすさを伝える文章とCTA
+========================================= -->
+<section class="section section-diagnosis" id="diagnosis">
+  <div class="container">
+    <div class="split-wrap">
+      <div class="split-text">
+        <p class="section-label">無料Web診断</p>
+        <h2 class="section-title section-title-left">
+          まずは、今の<span class="nowrap">ホームページ</span>を<br>
+          一緒に見てみませんか？
+        </h2>
+        <p class="diagnosis-intro">
+          いきなり制作をおすすめするのではなく、まずは現在の<span class="nowrap">ホームページ</span>を拝見します。
+          採用情報が見つけやすいか、施設の雰囲気が伝わっているかなどを確認し、改善できそうな点をわかりやすくお伝えします。
+        </p>
+
+        <p class="diagnosis-points-label">無料Web診断で見るポイント</p>
+        <ul class="diagnosis-list">
+          <li>ファーストビューで施設の特徴が伝わるか</li>
+          <li>採用情報まで迷わずたどり着けるか</li>
+          <li>スマホで文字やボタンが見やすいか</li>
+          <li>職員や施設の雰囲気が写真から伝わるか</li>
+          <li>応募・見学・問い合わせの導線がわかりやすいか</li>
+          <li>ご家族が安心できる情報があるか</li>
+          <li>情報が古いままになっていないか</li>
+          <li>求職者が応募前に感じる不安を減らせているか</li>
+        </ul>
+      </div>
+
+      <div class="split-image split-image-text">
+        <div class="diagnosis-note-box">
+          <h3>相談しやすさを大切にしています</h3>
+          <p>
+            診断結果は、専門用語を使わず、改善ポイントを3〜5個に絞ってわかりやすくお伝えします。
+            必要以上に大きなリニューアルをすすめるのではなく、今できるところから一緒に整理していきます。
+          </p>
+          <p>
+            もしかすると、施設の良さが十分に伝わっていないだけかもしれません。
+            少し見せ方を整えるだけで、安心感が伝わりやすくなる場合もあります。
+          </p>
+          <p class="diagnosis-note-soft">
+            相談だけでも大丈夫です。<br>
+            無理な営業は行いません。
+          </p>
+
+          <!--
+            ▼ 画像差し替え方法
+            画像を変更する場合は、images フォルダに新しい画像を入れて
+            下の src="images/diagnosis-care.png" を変更してください。
+          -->
+          <img
+            src="images/diagnosis-care.png"
+            alt="現在のホームページを一緒に確認している相談風景"
+            class="consultation-image"
+            loading="lazy"
+          >
+
+          <div class="diagnosis-cta">
+            <a href="#contact" class="btn btn-primary">無料Web診断を相談する</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ▼ 診断後にお渡しする「診断メモ」の案内 -->
+    <div class="diagnosis-memo">
+      <p class="diagnosis-memo-label">診断後にお渡しします</p>
+      <h3 class="diagnosis-memo-title">
+        診断後は、改善ポイントを<br class="sp-only">
+        簡単にまとめてお伝えします。
+      </h3>
+      <div class="diagnosis-memo-body">
+        <p>
+          無料Web診断では、現在のホームページを拝見したうえで、すでに伝わっている良いところと、整えるとよさそうなところを簡単にまとめてお伝えします。
+        </p>
+        <p>
+          ただ悪い点を指摘するのではなく、施設の状況を踏まえながら、今後整えるとよさそうな箇所を3〜5個ほどに絞ってご提案します。
+          一気にすべてを直す必要はありません。今できそうなところから一緒に整理していければと思います。
+        </p>
+      </div>
+
+      <ul class="diagnosis-memo-grid">
+        <li>現在のホームページで良いところ</li>
+        <li>改善できそうなところ</li>
+        <li>採用ページに追加すると良さそうな情報</li>
+        <li>スマホ表示で気になる点</li>
+        <li>優先して整えるとよさそうな箇所</li>
+        <li>ご家族・求職者目線で気になる点</li>
+      </ul>
+
+      <p class="diagnosis-memo-note">
+        ※あくまで「一緒に整理するためのメモ」としてお渡しします。診断後に必ず制作のご依頼が必要、ということはありません。
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     15. 制作の流れ
+========================================= -->
+<section class="section section-flow">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">制作の流れ</p>
+      <h2 class="section-title">ご相談から公開までの流れ</h2>
+    </div>
+
+    <ol class="flow-list">
+      <li>
+        <span class="flow-num">01</span>
+        <div class="flow-body">
+          <h3>無料相談</h3>
+          <p>まずはお気軽にご相談ください。お話を伺いながら、ご状況を整理します。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">02</span>
+        <div class="flow-body">
+          <h3>現在のホームページ確認</h3>
+          <p>今のホームページを拝見し、伝わり方や導線を一緒に確認します。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">03</span>
+        <div class="flow-body">
+          <h3>課題整理・改善提案</h3>
+          <p>気になる点や優先順位を整理して、改善の方向性をご提案します。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">04</span>
+        <div class="flow-body">
+          <h3>お見積もり</h3>
+          <p>必要な範囲をふまえて、料金の目安をご提示します。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">05</span>
+        <div class="flow-body">
+          <h3>ヒアリング・素材確認</h3>
+          <p>施設の特徴、職員さんの声、写真などを丁寧に伺います。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">06</span>
+        <div class="flow-body">
+          <h3>情報設計・構成作成</h3>
+          <p>何を、どの順で、どう見せるかを整理します。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">07</span>
+        <div class="flow-body">
+          <h3>デザイン・制作</h3>
+          <p>清潔感と温かさを意識して、見やすい形に整えていきます。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">08</span>
+        <div class="flow-body">
+          <h3>確認・修正</h3>
+          <p>施設側でご確認いただき、必要な修正を進めます。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">09</span>
+        <div class="flow-body">
+          <h3>公開</h3>
+          <p>内容を最終確認のうえ、公開作業を行います。</p>
+        </div>
+      </li>
+      <li>
+        <span class="flow-num">10</span>
+        <div class="flow-body">
+          <h3>必要に応じて更新サポート</h3>
+          <p>公開後の更新や改善のご相談にも対応します。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+
+<!-- =========================================
+     16. 料金目安（カード許容セクション）
+========================================= -->
+<section class="section section-price">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-label">料金の目安</p>
+      <h2 class="section-title">料金の目安</h2>
+      <p class="section-lead">
+        必要な範囲に合わせて、段階的にご提案できます。<br>
+        まずは無料診断から、お気軽にご相談ください。
+      </p>
+    </div>
+
+    <div class="price-grid">
+      <div class="price-card price-card-free">
+        <p class="price-tag">まずはここから</p>
+        <h3 class="price-name">無料Web診断</h3>
+        <p class="price-amount"><span class="price-num">無料</span></p>
+        <p class="price-desc">現在のホームページを拝見し、改善ポイントを簡単にご提案します。</p>
+      </div>
+      <div class="price-card">
+        <h3 class="price-name">小規模改善プラン</h3>
+        <p class="price-amount"><span class="price-num">5</span><span class="price-unit">万円〜</span></p>
+        <p class="price-desc">ファーストビュー、スマホ表示、問い合わせ導線など、気になる部分を改善します。</p>
+      </div>
+      <div class="price-card">
+        <h3 class="price-name">採用ページ制作プラン</h3>
+        <p class="price-amount"><span class="price-num">10</span><span class="price-unit">万円〜</span></p>
+        <p class="price-desc">仕事内容、職員紹介、1日の流れ、応募導線などを整理した採用ページを制作します。</p>
+      </div>
+      <div class="price-card">
+        <h3 class="price-name">LP制作プラン</h3>
+        <p class="price-amount"><span class="price-num">15</span><span class="price-unit">万円〜</span></p>
+        <p class="price-desc">採用・見学・問い合わせにつなげる1ページLPを制作します。</p>
+      </div>
+      <div class="price-card">
+        <h3 class="price-name">ホームページ改善プラン</h3>
+        <p class="price-amount"><span class="price-num">20</span><span class="price-unit">万円〜</span></p>
+        <p class="price-desc">既存サイト全体の見直し、構成改善、導線整理、ページ追加などを行います。</p>
+      </div>
+      <div class="price-card">
+        <h3 class="price-name">月額サポート</h3>
+        <p class="price-amount"><span class="price-num">1</span><span class="price-unit">万円〜 / 月</span></p>
+        <p class="price-desc">お知らせ更新、採用情報の追加、写真差し替え、簡易改善提案などに対応します。</p>
+      </div>
+    </div>
+
+    <p class="price-note">
+      ※料金はあくまで目安です。内容やページ数、必要な作業範囲により変動します。<br>
+      ※正式なお見積もりは、無料相談後にご提案します。
+    </p>
+  </div>
+</section>
+
+
+<!-- =========================================
+     17. よくある質問（カード許容セクション）
+========================================= -->
+<section class="section section-faq">
+  <div class="container container-narrow">
+    <div class="section-head">
+      <p class="section-label">よくある質問</p>
+      <h2 class="section-title">よくある質問</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>相談だけでも大丈夫ですか？</summary>
+        <div class="faq-answer">
+          <p>はい、大丈夫です。無理な営業は行いません。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>まだ依頼するか決まっていなくても相談できますか？</summary>
+        <div class="faq-answer">
+          <p>はい、現在のホームページを見ながら改善できる点をお伝えします。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>写真や文章が用意できていません。</summary>
+        <div class="faq-answer">
+          <p>必要な素材や文章の整理から一緒に進められます。施設にあるものから、無理のない範囲でまとめていきます。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>採用ページだけの制作も可能ですか？</summary>
+        <div class="faq-answer">
+          <p>はい、可能です。既存ホームページに採用ページだけ追加する形もご相談いただけます。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>ホームページ全体のリニューアルもできますか？</summary>
+        <div class="faq-answer">
+          <p>はい、可能です。まずは現状を確認し、必要な範囲をご提案します。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>制作後の更新もお願いできますか？</summary>
+        <div class="faq-answer">
+          <p>はい、月額サポートとしてお知らせ更新や採用情報の追加などに対応しています。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>介護施設以外の福祉事業所も相談できますか？</summary>
+        <div class="faq-answer">
+          <p>はい、障がい福祉施設や訪問系サービスなどもご相談いただけます。</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>医療や介護のことをどこまで理解してもらえますか？</summary>
+        <div class="faq-answer">
+          <p>制作者自身に医療従事経験があるため、現場の忙しさや確認の大切さを踏まえながら進行できます。ただし、施設ごとの状況は異なるため、丁寧にお話を伺いながら一緒に整理していきます。</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================================
+     18. 無料Web診断申し込みフォーム
+========================================= -->
+<section class="section section-contact" id="contact">
+  <div class="container container-narrow">
+    <div class="section-head">
+      <p class="section-label">無料Web診断</p>
+      <h2 class="section-title">無料Web診断を申し込む</h2>
+    </div>
+
+    <ul class="contact-notes">
+      <li>入力は1分ほどで完了します</li>
+      <li>相談だけでも大丈夫です</li>
+      <li>無理な営業は行いません</li>
+    </ul>
+
+    <form class="contact-form" action="#" method="post" novalidate>
+      <div class="form-row">
+        <label for="facility">施設名 <span class="required">必須</span></label>
+        <input type="text" id="facility" name="facility" placeholder="例）〇〇苑">
+      </div>
+      <div class="form-row">
+        <label for="name">ご担当者名 <span class="required">必須</span></label>
+        <input type="text" id="name" name="name" placeholder="例）山田 太郎">
+      </div>
+      <div class="form-row">
+        <label for="email">メールアドレス <span class="required">必須</span></label>
+        <input type="email" id="email" name="email" placeholder="例）example@example.com">
+      </div>
+      <div class="form-row">
+        <label for="url">現在の<span class="nowrap">ホームページURL</span></label>
+        <input type="url" id="url" name="url" placeholder="例）https://example.com">
+      </div>
+
+      <div class="form-row">
+        <label>気になっていること（複数選択できます）</label>
+        <div class="checkbox-grid">
+          <label class="check-item"><input type="checkbox" name="concern" value="採用ページを整えたい"><span>採用ページを整えたい</span></label>
+          <label class="check-item"><input type="checkbox" name="concern" value="ホームページが古い"><span>ホームページが古い</span></label>
+          <label class="check-item"><input type="checkbox" name="concern" value="スマホで見づらい"><span>スマホで見づらい</span></label>
+          <label class="check-item"><input type="checkbox" name="concern" value="問い合わせ導線を改善したい"><span>問い合わせ導線を改善したい</span></label>
+          <label class="check-item"><input type="checkbox" name="concern" value="施設の雰囲気をもっと伝えたい"><span>施設の雰囲気をもっと伝えたい</span></label>
+          <label class="check-item"><input type="checkbox" name="concern" value="まずは診断だけしたい"><span>まずは診断だけしたい</span></label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="message">相談したい内容</label>
+        <textarea id="message" name="message" rows="5" placeholder="気になっていることや、相談したい内容を自由にご記入ください。"></textarea>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn btn-primary btn-large">無料Web診断を申し込む</button>
+        <p class="form-note">送信後、2〜3営業日以内にご返信いたします。</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+
+<!-- =========================================
+     19. 最終CTA
+========================================= -->
+<section class="section section-final-cta">
+  <div class="container container-narrow">
+    <h2 class="final-title">
+      まずは、今の<span class="nowrap">ホームページ</span>を<br class="sp-only">
+      一緒に確認しませんか？
+    </h2>
+    <div class="final-body">
+      <p>採用や見学につながらない原因は、少し見せ方を整えるだけで改善できる場合もあります。</p>
+      <p>求人媒体だけでは伝えきれない施設の雰囲気や職員の想いを、<span class="nowrap">ホームページ</span>や<span class="nowrap">採用LP</span>で伝わる形に整えていきます。</p>
+      <p>まずは現在の<span class="nowrap">ホームページ</span>を拝見し、施設の良さが伝わる状態になっているかを一緒に確認します。</p>
+    </div>
+
+    <div class="final-cta-buttons">
+      <a href="#contact" class="btn btn-primary btn-large">無料で相談してみる</a>
+      <a href="#contact" class="btn btn-secondary btn-large">今のホームページを見てもらう</a>
+    </div>
+
+    <p class="final-note">
+      相談だけでも大丈夫です。無理な営業は行いません。
+    </p>
+  </div>
+</section>
+
+
+<!-- =========================================
+     フッター
+========================================= -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <p class="footer-logo">介護・福祉施設の採用Web改善</p>
+      <p class="footer-desc">介護・福祉施設の採用ページ制作・ホームページ改善をサポートしています。</p>
+    </div>
+    <ul class="footer-nav">
+      <li><a href="#diagnosis">無料Web診断</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </div>
+  <p class="footer-copy">© 介護・福祉施設の採用Web改善サービス</p>
+</footer>
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
