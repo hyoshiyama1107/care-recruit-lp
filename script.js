@@ -74,31 +74,134 @@
 
 
   /* -------------------------------------------
-     3. お問い合わせフォームの簡易バリデーション
-        - 必須項目が未入力の場合に、送信を止めます。
-        - 本番ではサーバー側のチェックも必須です。
+     3. お問い合わせフォームの送信処理
+        - 入力された内容を Google Apps Script(GAS)のエンドポイントへ送信し、
+          GAS側でスプレッドシートに記録します。
+        - GAS側コードは /gas/Code.gs を参照してください。
+
+     ▼ 設定方法
+        1. gas/Code.gs の初期セットアップ手順に従ってGASをデプロイする
+        2. デプロイ後に発行される「ウェブアプリURL」を
+           下の GAS_ENDPOINT に貼り付ける
+
+     ※ GAS のウェブアプリは、CORSの仕様上カスタムヘッダーを使えないため、
+        Content-Type は text/plain にして JSON 文字列を body に入れて送ります。
+        no-cors モードでリクエストするため、レスポンス本文は読み取れませんが、
+        GAS 側には正常に届きます。
   ------------------------------------------- */
-  function setupFormValidation() {
+
+  // ▼ ここに GAS のウェブアプリURLを貼り付けてください
+  //   例) https://script.google.com/macros/s/AKfycb.../exec
+  var GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyizugENGihZCy1l6Qw9i2i1GeVUHCNPF7qn2k_rra979S6N2dRxZdzB8-9I5NwDLvB/exec';
+
+  function setupFormSubmission() {
     var form = document.querySelector('.contact-form');
     if (!form) return;
 
-    form.addEventListener('submit', function (event) {
-      var requiredFields = form.querySelectorAll(
-        '#facility, #name, #email'
-      );
-      var firstInvalid = null;
+    var submitBtn = form.querySelector('.form-submit .btn');
+    var noteEl = form.querySelector('.form-note');
+    var originalBtnText = submitBtn ? submitBtn.textContent : '';
+    var originalNoteText = noteEl ? noteEl.textContent : '';
 
-      requiredFields.forEach(function (field) {
-        if (!field.value || field.value.trim() === '') {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      // 必須項目チェック
+      var facility = form.querySelector('#facility');
+      var name = form.querySelector('#name');
+      var email = form.querySelector('#email');
+
+      var firstInvalid = null;
+      [facility, name, email].forEach(function (field) {
+        if (!field || !field.value || field.value.trim() === '') {
           if (!firstInvalid) firstInvalid = field;
         }
       });
 
       if (firstInvalid) {
-        event.preventDefault();
         firstInvalid.focus();
         alert('必須項目が未入力です。ご確認ください。');
+        return;
       }
+
+      // 簡易メール形式チェック
+      var emailValue = email.value.trim();
+      var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailValue)) {
+        email.focus();
+        alert('メールアドレスの形式をご確認ください。');
+        return;
+      }
+
+      // 送信先未設定の場合
+      if (!GAS_ENDPOINT) {
+        alert('お問い合わせの送信先がまだ設定されていません。\nお手数ですが、しばらくお待ちください。');
+        return;
+      }
+
+      // 「気になっていること」のチェック値を配列で取得
+      var concernNodes = form.querySelectorAll('input[name="concern"]:checked');
+      var concerns = [];
+      concernNodes.forEach(function (cb) {
+        concerns.push(cb.value);
+      });
+
+      // 送信ペイロード
+      var payload = {
+        facility: facility.value.trim(),
+        name: name.value.trim(),
+        email: emailValue,
+        url: (form.querySelector('#url') || {}).value
+              ? form.querySelector('#url').value.trim()
+              : '',
+        concerns: concerns,
+        message: (form.querySelector('#message') || {}).value
+              ? form.querySelector('#message').value.trim()
+              : '',
+        submittedAt: new Date().toISOString()
+      };
+
+      // UIを「送信中」状態に
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = '送信中…';
+      }
+      if (noteEl) {
+        noteEl.textContent = '送信中です。少しお待ちください。';
+      }
+
+      // GASに送信（no-corsモード：レスポンスは読めないが書き込みは成功する）
+      fetch(GAS_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function () {
+          // 送信完了UI
+          form.reset();
+          if (submitBtn) {
+            submitBtn.textContent = '送信しました';
+          }
+          if (noteEl) {
+            noteEl.textContent = 'ありがとうございました。2〜3営業日以内にご返信いたします。';
+          }
+          alert('お問い合わせを送信しました。\nありがとうございました。');
+        })
+        .catch(function (err) {
+          // ネットワークエラー等
+          console.error('Form submission error:', err);
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalBtnText;
+          }
+          if (noteEl) {
+            noteEl.textContent = '送信に失敗しました。お手数ですが時間を置いて再度お試しください。';
+          }
+          alert('送信に失敗しました。\n通信状況をご確認のうえ、再度お試しください。');
+        });
     });
   }
 
@@ -109,7 +212,7 @@
   function init() {
     setupFadeIn();
     setupSmoothAnchor();
-    setupFormValidation();
+    setupFormSubmission();
   }
 
   if (document.readyState === 'loading') {

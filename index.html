@@ -1018,6 +1018,12 @@
       <li>無理な営業は行いません</li>
     </ul>
 
+    <!--
+      ▼ フォーム送信について
+      送信は JavaScript（script.js）から Google Apps Script(GAS) のエンドポイントへ
+      非同期で行います。GAS 側でスプレッドシートに記録されます。
+      GAS のセットアップ手順は /gas/Code.gs を参照してください。
+    -->
     <form class="contact-form" action="#" method="post" novalidate>
       <div class="form-row">
         <label for="facility">施設名 <span class="required">必須</span></label>
