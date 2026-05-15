@@ -110,9 +110,10 @@
       var facility = form.querySelector('#facility');
       var name = form.querySelector('#name');
       var email = form.querySelector('#email');
+      var message = form.querySelector('#message');
 
       var firstInvalid = null;
-      [facility, name, email].forEach(function (field) {
+      [facility, name, email, message].forEach(function (field) {
         if (!field || !field.value || field.value.trim() === '') {
           if (!firstInvalid) firstInvalid = field;
         }
