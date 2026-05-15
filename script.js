@@ -134,6 +134,14 @@
         return;
       }
 
+      // 個人情報の取り扱いに同意（必須）
+      var agreeField = form.querySelector('#agree');
+      if (!agreeField || !agreeField.checked) {
+        if (agreeField) agreeField.focus();
+        alert('個人情報の取り扱いへの同意にチェックを入れてください。');
+        return;
+      }
+
       // 送信先未設定の場合
       if (!GAS_ENDPOINT) {
         alert('お問い合わせの送信先がまだ設定されていません。\nお手数ですが、しばらくお待ちください。');
@@ -159,6 +167,7 @@
         message: (form.querySelector('#message') || {}).value
               ? form.querySelector('#message').value.trim()
               : '',
+        agreed: agreeField.checked,
         submittedAt: new Date().toISOString()
       };
 

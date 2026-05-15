@@ -111,7 +111,8 @@ function doPost(e) {
       String(data.email || ''),
       String(data.url || ''),
       concerns,
-      String(data.message || '')
+      String(data.message || ''),
+      data.agreed === true ? '同意あり' : '未同意'
     ]);
 
     return jsonResponse({ status: 'success' });
@@ -150,7 +151,8 @@ function ensureHeader(sheet) {
     'メールアドレス',
     '現在のホームページURL',
     '気になっていること',
-    '相談したい内容'
+    '相談したい内容',
+    '個人情報の取り扱い同意'
   ];
   sheet.appendRow(header);
 
@@ -168,6 +170,7 @@ function ensureHeader(sheet) {
   sheet.setColumnWidth(5, 260); // ホームページURL
   sheet.setColumnWidth(6, 260); // 気になっていること
   sheet.setColumnWidth(7, 360); // 相談したい内容
+  sheet.setColumnWidth(8, 160); // 個人情報の取り扱い同意
 }
 
 
@@ -194,7 +197,8 @@ function testAppendRow() {
         email: 'test@example.com',
         url: 'https://example.com',
         concerns: ['採用ページを整えたい', 'スマホで見づらい'],
-        message: 'これはテスト送信です。実際のお問い合わせではありません。'
+        message: 'これはテスト送信です。実際のお問い合わせではありません。',
+        agreed: true
       })
     }
   };
