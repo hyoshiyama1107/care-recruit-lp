@@ -103,7 +103,13 @@ function doPost(e) {
     // 「気になっていること」（複数チェックを1セルにまとめる）
     const concerns = Array.isArray(data.concerns) ? data.concerns.join(' / ') : '';
 
-    // 1行追加
+    // 個人情報の取り扱い同意
+    // - フロントから '同意済み' / '未同意' の文字列で送られてくる想定。
+    // - 何も送られてこなかった場合（古いキャッシュ等で privacyConsent フィールド自体が
+    //   ペイロードに含まれない場合）は「未取得」と記録して、原因切り分けしやすくする。
+    var privacyConsent = data.privacyConsent || '未取得';
+
+    // 1行追加（列の順序は ensureHeader と必ず一致させる）
     sheet.appendRow([
       ts,
       String(data.facility || ''),
@@ -112,7 +118,7 @@ function doPost(e) {
       String(data.url || ''),
       concerns,
       String(data.message || ''),
-      data.agreed === true ? '同意あり' : '未同意'
+      privacyConsent
     ]);
 
     return jsonResponse({ status: 'success' });
@@ -152,7 +158,7 @@ function ensureHeader(sheet) {
     '現在のホームページURL',
     '気になっていること',
     '相談したい内容',
-    '個人情報の取り扱い同意'
+    '個人情報同意'
   ];
   sheet.appendRow(header);
 
@@ -198,7 +204,7 @@ function testAppendRow() {
         url: 'https://example.com',
         concerns: ['採用ページを整えたい', 'スマホで見づらい'],
         message: 'これはテスト送信です。実際のお問い合わせではありません。',
-        agreed: true
+        privacyConsent: '同意済み'
       })
     }
   };

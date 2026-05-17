@@ -59,10 +59,8 @@
   <!-- ▼ ファーストビューの背景動画エリア -->
   <div class="hero-bg" aria-hidden="true">
 
-    <!-- 動画が無い時に表示されるフォールバック背景（淡いグラデーション＋プレースホルダー文言） -->
-    <div class="hero-bg-fallback">
-      <span class="hero-bg-fallback-text">ここにファーストビューの背景動画が入ります</span>
-    </div>
+    <!-- 動画が無い時に表示されるフォールバック背景（淡いグラデーション） -->
+    <div class="hero-bg-fallback"></div>
 
     <!--
       ▼ 動画ファイルが用意できたら、下の <source> 行のコメント（「<!--」と「-->」）を外してください。
@@ -1061,8 +1059,8 @@
 
       <!-- 個人情報の取り扱い同意 -->
       <div class="form-row form-row-agree">
-        <label class="agree-item" for="agree">
-          <input type="checkbox" id="agree" name="agree" value="agreed">
+        <label class="agree-item" for="privacyConsent">
+          <input type="checkbox" id="privacyConsent" name="privacyConsent" value="同意済み" required>
           <span class="agree-label-text">
             個人情報の取り扱いに同意する
             <span class="required">必須</span>

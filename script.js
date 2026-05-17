@@ -135,12 +135,13 @@
       }
 
       // 個人情報の取り扱いに同意（必須）
-      var agreeField = form.querySelector('#agree');
-      if (!agreeField || !agreeField.checked) {
-        if (agreeField) agreeField.focus();
+      var privacyConsentField = form.querySelector('#privacyConsent');
+      if (!privacyConsentField || !privacyConsentField.checked) {
+        if (privacyConsentField) privacyConsentField.focus();
         alert('個人情報の取り扱いへの同意にチェックを入れてください。');
         return;
       }
+      var privacyConsentValue = privacyConsentField.checked ? '同意済み' : '未同意';
 
       // 送信先未設定の場合
       if (!GAS_ENDPOINT) {
@@ -167,7 +168,7 @@
         message: (form.querySelector('#message') || {}).value
               ? form.querySelector('#message').value.trim()
               : '',
-        agreed: agreeField.checked,
+        privacyConsent: privacyConsentValue,
         submittedAt: new Date().toISOString()
       };
 
